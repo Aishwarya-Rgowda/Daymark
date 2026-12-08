@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <meta name="description" content="Daymark is a simple student planner for assignments, exams and deadlines.">
+  <title>Daymark — Student Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daymark home"><span class="brand-mark">d.</span><span>daymark</span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="nav-list" aria-label="Task filters">
+        <button class="nav-item active" data-filter="all"><span>▦</span> All tasks <span class="nav-count" id="allCount">0</span></button>
+        <button class="nav-item" data-filter="today"><span>◷</span> Due today</button>
+        <button class="nav-item" data-filter="upcoming"><span>↗</span> Upcoming</button>
+        <button class="nav-item" data-filter="completed"><span>✓</span> Completed</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span class="tip-icon">✳</span><strong>Small steps count.</strong><p>One task at a time. Keep moving forward.</p></div>
+        <span class="side-foot">MADE FOR YOUR NEXT BIG THING</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayLabel">YOUR STUDY SPACE</p><h1 id="greeting">Make today count.</h1></div>
+        <button class="primary-btn" id="openFormBtn"><span>＋</span> Add a task</button>
+      </header>
+
+      <section class="stats-grid" aria-label="Task overview">
+        <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon lavender">▦</span></div><strong id="totalStat">0</strong><small>On your list</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Due today</span><span class="stat-icon peach">◷</span></div><strong id="todayStat">0</strong><small>Keep an eye on these</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon mint">✓</span></div><strong id="doneStat">0</strong><small>Progress you have made</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Overdue</span><span class="stat-icon rose">!</span></div><strong id="overdueStat">0</strong><small>Ready for your attention</small></article>
+      </section>
+
+      <section class="progress-panel">
+        <div class="progress-copy"><div><span class="eyebrow">YOUR MOMENTUM</span><h2>Progress this week</h2></div><strong id="progressPercent">0%</strong></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+        <p id="progressCaption">Every completed task is a win.</p>
+      </section>
+
+      <section class="task-section">
+        <div class="section-heading"><div><span class="eyebrow">STAY ON TRACK</span><h2 id="listTitle">All tasks</h2></div><span class="result-count" id="resultCount">0 tasks</span></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your tasks..." aria-label="Search tasks"></label><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Assignment</option><option>Exam</option><option>Project</option><option>Personal</option></select><select id="sortSelect" aria-label="Sort tasks"><option value="date">Nearest deadline</option><option value="priority">Priority</option><option value="created">Recently added</option></select></div>
+        <div id="taskList" class="task-list" aria-live="polite"></div>
+        <div id="emptyState" class="empty-state"><div class="empty-illustration">✳</div><h3>Your space is clear</h3><p>Add an assignment, exam or goal to get started.</p><button class="text-btn" id="emptyAddBtn">＋ Create your first task</button></div>
+      </section>
+      <footer>Daymark <span>·</span> A little structure goes a long way.</footer>
+    </main>
+  </div>
+
+  <dialog id="taskDialog" class="task-dialog">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-heading"><div><span class="eyebrow">MAKE A PLAN</span><h2 id="dialogTitle">Add a task</h2></div><button type="button" class="close-btn" id="closeDialogBtn" aria-label="Close">×</button></div>
+      <label class="field-label" for="taskTitle">Task name</label><input id="taskTitle" class="field" maxlength="90" placeholder="e.g. Prepare for DBMS internal" required>
+      <div class="field-row"><div><label class="field-label" for="taskCategory">Category</label><select id="taskCategory" class="field"><option>Assignment</option><option>Exam</option><option>Project</option><option>Personal</option></select></div><div><label class="field-label" for="taskDate">Due date</label><input id="taskDate" class="field" type="date" required></div></div>
+      <label class="field-label" for="taskPriority">Priority</label><select id="taskPriority" class="field"><option value="Medium">Medium</option><option value="High">High</option><option value="Low">Low</option></select>
+      <label class="field-label" for="taskNotes">Notes <span class="optional">OPTIONAL</span></label><textarea id="taskNotes" class="field notes-field" maxlength="240" placeholder="Add a quick note..."></textarea>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelBtn">Cancel</button><button type="submit" class="primary-btn">Save task</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
